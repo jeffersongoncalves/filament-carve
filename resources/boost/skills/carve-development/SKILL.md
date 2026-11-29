@@ -49,9 +49,9 @@ CarveColumn::make('body')->html();    // HTML via Carve::toHtml()
 
 ## Profiles
 
-Profiles live under `converters` in laravel-carve's `config/carve.php` (`php artisan vendor:publish --tag="carve-config"`). The published config ships `default` (raw HTML escaped), `comment` (raw HTML escaped, comment preset) and `trusted` (raw HTML allowed). On laravel-carve 0.2 raw HTML is controlled by `raw_html`, on 0.1 by `safe_mode`.
+Profiles live under `converters` in laravel-carve's `config/carve.php` (`php artisan vendor:publish --tag="carve-config"`). The published config ships `default` (raw HTML escaped), `comment` (raw HTML escaped, comment preset) and `trusted` (raw HTML allowed). Raw HTML is controlled by `raw_html`.
 
-On laravel-carve 0.2, warnings such as undefined references are lint findings, so `strict()` fails the same sources as `lint()`.
+Warnings such as undefined references are lint findings, so `strict()` fails the same sources as `lint()`.
 
 ## Troubleshooting
 
@@ -63,6 +63,6 @@ On laravel-carve 0.2, warnings such as undefined references are lint findings, s
 
 ### Raw HTML shows up in rendered output
 
-**Cause**: The profile allows raw HTML (`raw_html => true` on laravel-carve 0.2, `safe_mode => false` on 0.1).
+**Cause**: The profile allows raw HTML (`raw_html => true`).
 
 **Solution**: Use a safe profile (`default`, `comment`) for anything users can write.

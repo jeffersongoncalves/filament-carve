@@ -67,7 +67,7 @@ CarveEditor::make('body')
 
 `CarveEditor` extends Filament's `Textarea`, so every textarea method (`rows()`, `autosize()`, `maxLength()`, ...) still works. The source is always checked with laravel-carve's `ValidCarve` rule.
 
-On laravel-carve 0.2, undefined references and other warnings are lint findings, so `strict()` fails the same sources as `lint()`.
+Undefined references and other warnings are lint findings, so `strict()` fails the same sources as `lint()`.
 
 ### Infolist entry
 
@@ -89,7 +89,7 @@ CarveColumn::make('body')->html();    // rendered HTML
 
 ## Security
 
-Rendered HTML is printed unescaped. Safety comes from the laravel-carve profile: the `default` and `comment` profiles escape raw HTML and are meant for user supplied content. Use a profile that allows raw HTML (`'raw_html' => true` on laravel-carve 0.2, `'safe_mode' => false` on 0.1), such as `trusted`, only for content you trust.
+Rendered HTML is printed unescaped. Safety comes from the laravel-carve profile: the `default` and `comment` profiles escape raw HTML and are meant for user supplied content. Use a profile that allows raw HTML (`'raw_html' => true`), such as `trusted`, only for content you trust.
 
 ## Testing
 
