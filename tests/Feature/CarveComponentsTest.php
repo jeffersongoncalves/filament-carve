@@ -23,6 +23,14 @@ it('fails lint findings only when lint is enabled', function () {
         ->and(Validator::make($source, ['body' => CarveEditor::make('body')->lint()->getCarveRule()])->passes())->toBeFalse();
 });
 
+it('fails undefined references only when strict is enabled', function () {
+    $source = ['body' => 'See [the docs][missing].'];
+
+    expect(Validator::make($source, ['body' => CarveEditor::make('body')->getCarveRule()])->passes())->toBeTrue()
+        ->and(Validator::make($source, ['body' => CarveEditor::make('body')->strict()->getCarveRule()])->passes())->toBeFalse()
+        ->and(Validator::make(['body' => 'Some *bold* text'], ['body' => CarveEditor::make('body')->strict()->getCarveRule()])->passes())->toBeTrue();
+});
+
 it('is previewable by default and stores the profile', function () {
     $editor = CarveEditor::make('body')->profile('comment');
 

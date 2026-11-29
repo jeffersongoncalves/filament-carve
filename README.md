@@ -60,12 +60,14 @@ use JeffersonGoncalves\Filament\Carve\Forms\Components\CarveEditor;
 CarveEditor::make('body')
     ->profile('comment')  // laravel-carve profile used by the preview
     ->preset('comment')   // fail validation on markup the preset does not allow
-    ->strict()            // fail validation on parse warnings
+    ->strict()            // fail validation on warnings, such as undefined references
     ->lint()              // fail validation on lint findings, such as Markdown's **bold**
     ->previewable(false); // hide the preview action
 ```
 
 `CarveEditor` extends Filament's `Textarea`, so every textarea method (`rows()`, `autosize()`, `maxLength()`, ...) still works. The source is always checked with laravel-carve's `ValidCarve` rule.
+
+On laravel-carve 0.2, undefined references and other warnings are lint findings, so `strict()` fails the same sources as `lint()`.
 
 ### Infolist entry
 
@@ -87,7 +89,7 @@ CarveColumn::make('body')->html();    // rendered HTML
 
 ## Security
 
-Rendered HTML is printed unescaped. Safety comes from the laravel-carve profile: use a `safe_mode` profile (the `default` and `comment` profiles are safe) for user supplied content, and a profile with `safe_mode => false` only for content you trust.
+Rendered HTML is printed unescaped. Safety comes from the laravel-carve profile: the `default` and `comment` profiles escape raw HTML and are meant for user supplied content. Use a profile that allows raw HTML (`'raw_html' => true` on laravel-carve 0.2, `'safe_mode' => false` on 0.1), such as `trusted`, only for content you trust.
 
 ## Testing
 
