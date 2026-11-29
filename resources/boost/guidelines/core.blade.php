@@ -36,12 +36,12 @@ CarveColumn::make('body')->html();    // rendered HTML
 
 - `profile(?string)` - laravel-carve render profile (`converters` in `config/carve.php`); null uses the default profile. Available on all three components.
 - `CarveEditor::preset(?string)` - fail validation on markup the preset (`full`, `article`, `comment`, `minimal`) does not allow.
-- `CarveEditor::strict()` - fail validation on parse warnings.
+- `CarveEditor::strict()` - fail validation on warnings, such as undefined references. These are lint findings, so it fails the same sources as `lint()`.
 - `CarveEditor::lint()` - fail validation on lint findings, such as Markdown's `**bold**`.
 - `CarveEditor::previewable(false)` - hide the preview hint action.
 
 ### Best Practices
 
 - `CarveEditor` extends `Textarea`, `CarveEntry` extends `TextEntry`, `CarveColumn` extends `TextColumn`: their usual methods keep working.
-- Rendered HTML is printed unescaped. Use a `safe_mode` profile (`default`, `comment`) for user content; `safe_mode => false` only for trusted content.
+- Rendered HTML is printed unescaped. Use a profile that escapes raw HTML (`default`, `comment`) for user content. Allow raw HTML (`raw_html => true`) only for trusted content.
 - Store Carve source in the database, not rendered HTML.
