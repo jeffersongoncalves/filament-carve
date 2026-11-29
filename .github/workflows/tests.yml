@@ -17,7 +17,12 @@ jobs:
   tests:
     runs-on: ubuntu-latest
 
-    name: PHP 8.4 - Laravel 13
+    strategy:
+      fail-fast: false
+      matrix:
+        laravel-carve: ['^0.1.7', '^0.2']
+
+    name: PHP 8.4 - Laravel 13 - laravel-carve ${{ matrix.laravel-carve }}
 
     steps:
       - name: Checkout code
@@ -33,6 +38,7 @@ jobs:
       - name: Install dependencies (Laravel 13)
         run: |
           composer require "laravel/framework:^13.0" "orchestra/testbench:^11.0" "pestphp/pest:^4.0" --dev --no-interaction --no-update
+          composer require "markup-carve/laravel-carve:${{ matrix.laravel-carve }}" --no-interaction --no-update
           composer update --prefer-stable --prefer-dist --no-interaction
 
       - name: Run tests
