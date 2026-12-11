@@ -42,6 +42,18 @@ Rendering is configured by laravel-carve. Publish its config to change the rende
 php artisan vendor:publish --tag="carve-config"
 ```
 
+### Upgrading to laravel-carve 0.2
+
+Releases 1.2, 2.2 and 3.2 require `markup-carve/laravel-carve` 0.2. The plugin API is the same, but a `config/carve.php` published for 0.1 stops working: laravel-carve 0.2 throws an `InvalidArgumentException` for the old profile keys. Republish it with `php artisan vendor:publish --tag="carve-config" --force` and reapply your changes:
+
+| 0.1 key in `converters` | 0.2 key |
+|-------------------------|---------|
+| `safe_mode` | `raw_html` (`safe_mode => false` becomes `raw_html => true`) and `url_policy` |
+| `preset` | `profile` |
+| `on_disallowed`, `xhtml` | removed |
+
+Extension options and existing Carve documents may need changes too, see the [laravel-carve 0.2 migration guide](https://github.com/markup-carve/laravel-carve/blob/0.2.1/docs/guide/migration.md).
+
 ### Upgrading from `jeffersongoncalves/laravel-carve`
 
 Earlier releases were built on `jeffersongoncalves/laravel-carve`, which is abandoned in favor of `markup-carve/laravel-carve`. If your app uses it directly:
