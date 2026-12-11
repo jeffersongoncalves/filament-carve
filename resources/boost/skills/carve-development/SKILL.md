@@ -21,7 +21,7 @@ use JeffersonGoncalves\Filament\Carve\Forms\Components\CarveEditor;
 CarveEditor::make('body')
     ->profile('comment')  // profile used by the preview modal
     ->preset('comment')   // disallowed markup fails validation
-    ->strict()            // parse warnings fail validation
+    ->strict()            // warnings, such as undefined references, fail validation
     ->lint()              // lint findings fail validation
     ->previewable(false); // hide the "Preview" hint action
 ```
@@ -49,7 +49,9 @@ CarveColumn::make('body')->html();    // HTML via Carve::toHtml()
 
 ## Profiles
 
-Profiles live under `converters` in laravel-carve's `config/carve.php` (`php artisan vendor:publish --tag="carve-config"`). The published config ships `default` (safe), `comment` (strict safe mode, comment preset) and `trusted` (no safe mode).
+Profiles live under `converters` in laravel-carve's `config/carve.php` (`php artisan vendor:publish --tag="carve-config"`). The published config ships `default` (raw HTML escaped), `comment` (raw HTML escaped, comment preset) and `trusted` (raw HTML allowed). Raw HTML is controlled by `raw_html`.
+
+Warnings such as undefined references are lint findings, so `strict()` fails the same sources as `lint()`.
 
 ## Troubleshooting
 
@@ -61,6 +63,6 @@ Profiles live under `converters` in laravel-carve's `config/carve.php` (`php art
 
 ### Raw HTML shows up in rendered output
 
-**Cause**: The profile has `safe_mode => false`.
+**Cause**: The profile allows raw HTML (`raw_html => true`).
 
 **Solution**: Use a safe profile (`default`, `comment`) for anything users can write.
