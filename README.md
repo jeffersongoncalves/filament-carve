@@ -42,6 +42,18 @@ Rendering is configured by laravel-carve. Publish its config to change the rende
 php artisan vendor:publish --tag="carve-config"
 ```
 
+### Upgrading to laravel-carve 0.2
+
+Releases 1.2, 2.2 and 3.2 require `markup-carve/laravel-carve` 0.2. The plugin API is the same, but a `config/carve.php` published for 0.1 stops working: laravel-carve 0.2 throws an `InvalidArgumentException` for the old profile keys. Republish it with `php artisan vendor:publish --tag="carve-config" --force` and reapply your changes:
+
+| 0.1 key in `converters` | 0.2 key |
+|-------------------------|---------|
+| `safe_mode` | `raw_html` (`safe_mode => false` becomes `raw_html => true`) and `url_policy` |
+| `preset` | `profile` |
+| `on_disallowed`, `xhtml` | removed |
+
+Extension options and existing Carve documents may need changes too, see the [laravel-carve 0.2 migration guide](https://github.com/markup-carve/laravel-carve/blob/0.2.1/docs/guide/migration.md).
+
 ### Upgrading from `jeffersongoncalves/laravel-carve`
 
 Earlier releases were built on `jeffersongoncalves/laravel-carve`, which is abandoned in favor of `markup-carve/laravel-carve`. If your app uses it directly:
@@ -60,12 +72,14 @@ use JeffersonGoncalves\Filament\Carve\Forms\Components\CarveEditor;
 CarveEditor::make('body')
     ->profile('comment')  // laravel-carve profile used by the preview
     ->preset('comment')   // fail validation on markup the preset does not allow
-    ->strict()            // fail validation on parse warnings
+    ->strict()            // fail validation on warnings, such as undefined references
     ->lint()              // fail validation on lint findings, such as Markdown's **bold**
     ->previewable(false); // hide the preview action
 ```
 
 `CarveEditor` extends Filament's `Textarea`, so every textarea method (`rows()`, `autosize()`, `maxLength()`, ...) still works. The source is always checked with laravel-carve's `ValidCarve` rule.
+
+Undefined references and other warnings are lint findings, so `strict()` fails the same sources as `lint()`.
 
 ### Infolist entry
 
@@ -87,7 +101,7 @@ CarveColumn::make('body')->html();    // rendered HTML
 
 ## Security
 
-Rendered HTML is printed unescaped. Safety comes from the laravel-carve profile: use a `safe_mode` profile (the `default` and `comment` profiles are safe) for user supplied content, and a profile with `safe_mode => false` only for content you trust.
+Rendered HTML is printed unescaped. Safety comes from the laravel-carve profile: the `default` and `comment` profiles escape raw HTML and are meant for user supplied content. Use a profile that allows raw HTML (`'raw_html' => true`), such as `trusted`, only for content you trust.
 
 ## Testing
 
