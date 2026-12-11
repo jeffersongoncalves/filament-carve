@@ -71,6 +71,7 @@ class CarveEditor extends Textarea
 
     /**
      * Fail validation on parse warnings, such as undefined references.
+     * laravel-carve reports those as lint findings, so it fails every lint finding too.
      */
     public function strict(bool|Closure $condition = true): static
     {
