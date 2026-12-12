@@ -70,3 +70,18 @@ it('renders cast values from their source using the component profile', function
     expect((string) CarveEntry::make('body')->profile('comment')->formatState($trusted))->not->toContain('<script>')
         ->and((string) CarveColumn::make('body')->html()->profile('comment')->formatState($trusted))->not->toContain('<script>');
 });
+
+it('renders a Carve 0.2 document through the entry and column', function () {
+    $source = "Arrows --> <==> <=> as text.\n\n|= Name |= Qty |\n| Apples | 3 |\n\n```text\n<=>\n```";
+    $entry = (string) CarveEntry::make('body')->formatState($source);
+    $htmlColumn = (string) CarveColumn::make('body')->html()->formatState($source);
+    $textColumn = CarveColumn::make('body')->formatState($source);
+
+    expect($entry)->toContain('<p>Arrows → ⇔ &lt;=&gt; as text.</p>')
+        ->toContain('<th scope="col">Name</th>')
+        ->toContain('<td>Apples</td>')
+        ->toContain('<pre><code class="language-text">&lt;=&gt;')
+        ->and($htmlColumn)->toBe($entry)
+        ->and($textColumn)->toContain('Arrows → ⇔ <=> as text.')
+        ->toContain('Apples');
+});

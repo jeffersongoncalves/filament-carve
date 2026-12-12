@@ -27,6 +27,17 @@ it('validates the source against the preset', function () {
         ->assertHasFormErrors(['body']);
 });
 
+it('previews a Carve 0.2 document in the editor', function () {
+    $source = "Arrows --> <==> <=> as text.\n\n|= Name |= Qty |\n| Apples | 3 |\n\n```text\n<=>\n```";
+    $form = Livewire::test(CarveForm::class)->fillForm(['body' => $source]);
+
+    expect($form->instance()->form->getFlatFields()['body']->renderPreview())
+        ->toContain('<p>Arrows → ⇔ &lt;=&gt; as text.</p>')
+        ->toContain('<th scope="col">Name</th>')
+        ->toContain('<td>Apples</td>')
+        ->toContain('<pre><code class="language-text">&lt;=&gt;');
+});
+
 it('hydrates validates previews and saves an AsCarve attribute as source', function () {
     Schema::create('carve_posts', function (Blueprint $table) {
         $table->id();
