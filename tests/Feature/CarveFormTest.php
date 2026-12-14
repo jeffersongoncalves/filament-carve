@@ -35,8 +35,7 @@ it('hydrates validates previews and saves an AsCarve attribute as source', funct
     $record = CarvePost::create(['body' => 'Some *bold* text']);
     $preview = TestAction::make('carvePreview')->schemaComponent('body');
 
-    $livewire = Livewire::test(CarveForm::class, ['record' => $record])
-        ->assertFormSet(['body' => 'Some *bold* text'])
+    $livewire = Livewire::test(CarveForm::class, ['record' => $record])->assertSchemaStateSet(['body' => 'Some *bold* text'], 'form')
         ->mountAction($preview)
         ->assertActionMounted($preview);
 
