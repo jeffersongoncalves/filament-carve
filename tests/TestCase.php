@@ -17,14 +17,12 @@ use JeffersonGoncalves\Filament\Carve\Tests\Fixtures\TestPanelProvider;
 use Livewire\LivewireServiceProvider;
 use MarkupCarve\LaravelCarve\LaravelCarveServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
-use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 abstract class TestCase extends Orchestra
 {
     protected function getPackageProviders($app): array
     {
         return [
-            BladeCaptureDirectiveServiceProvider::class,
             BladeHeroiconsServiceProvider::class,
             BladeIconsServiceProvider::class,
             LivewireServiceProvider::class,
